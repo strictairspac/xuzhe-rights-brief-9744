@@ -1,0 +1,32 @@
+{
+  "command": "publish_amendment",
+  "payload": {
+    "contract": "DOC-MAP",
+    "base_revision": 1,
+    "version_day": 68,
+    "clauses": [
+      {
+        "code": "canada",
+        "territory": "CA",
+        "language": "en",
+        "format": "audio",
+        "from_day": 68,
+        "until_day": 365,
+        "effect": "reserve",
+        "locator": "C.1",
+        "summary_roles": [
+          "viewer",
+          "editor",
+          "publisher"
+        ],
+        "quote_roles": [
+          "publisher"
+        ],
+        "public_reason": "Canada audio rights require separate clearance.",
+        "excerpt": "Amendment C reserves Canadian audio for a separately negotiated schedule."
+      }
+    ],
+    "checksum": "1fdf76a249f3a14ec41d7fde0690fd8cc375b6dcac8fb3433784200af612d6f8"
+  },
+  "expected_generation": 1
+}
