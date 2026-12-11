@@ -34,6 +34,16 @@ def parser():
     changes.add_argument("--after", type=int, default=0)
     changes.add_argument("--ceiling", type=int)
     changes.add_argument("--limit", type=int, default=25)
+    changes.add_argument("--generation", type=int,
+                         help="Publication the pending list is measured against")
+    changes.add_argument("--published-generation", type=int, dest="published_generation",
+                         help="Alias for --generation as returned by a page")
+    handoff = commands.add_parser("handoff", help="List every item still awaiting publication")
+    handoff.add_argument("--ceiling", type=int)
+    handoff.add_argument("--generation", type=int,
+                         help="Publication the pending list is measured against")
+    handoff.add_argument("--published-generation", type=int, dest="published_generation",
+                         help="Alias for --generation as returned by a page")
     events = commands.add_parser("audit", help="Read the mutation trail")
     events.add_argument("--after", type=int, default=0)
     serve = commands.add_parser("serve", help="Start the standard-library HTTP service")

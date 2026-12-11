@@ -2,6 +2,11 @@
 
 导入采用按记录单调递增的序列号。同序列重放只允许内容完全相同。撤回使用 withdrawn=true。
 把一页的 ceiling 和返回的 after 带到下一页，可以稳定遍历一次相同的草稿输入区间。
+交接单应同时带上该页返回的 published_generation；后续各页原样带回，即可固定在同一版次上核对，
+中途即使又发布新目录也不改变判定依据。件号是否「已上版」按该版次的成员与序列判断，而不是只看发布水位，
+因此回滚到旧目录不会把未上版的附件误当已收录。同一份附件的多个修订只在最新一次变更上计入待追，
+重试同一区间不会重复列件号，也不会漏件。响应中的 pending_total、withdrawn_total 覆盖整个区间，
+不随 limit 变化；/v1/handoff 一次返回整张交接单。
 
 线上返回 generation、revision 和 snapshot，可复核实际使用的发布、策略和文档快照。
 预览在同一事务上读取草稿输入和策略。发布可以比较 expected_high_water、expected_checksum 或 expected_preview_checksum。

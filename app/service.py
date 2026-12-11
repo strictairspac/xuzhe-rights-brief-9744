@@ -56,10 +56,15 @@ class CatalogService:
         with self.store.transaction() as db:
             return release_checks.preview(db, actor, payload)
 
-    def deltas(self, actor, after=0, ceiling=None, limit=25):
+    def deltas(self, actor, after=0, ceiling=None, limit=25, generation=None, published_generation=None):
         actor.require("preview")
         with self.store.transaction() as db:
-            return deltas.changes_page(db, after, ceiling, limit)
+            return deltas.changes_page(db, after, ceiling, limit, generation, published_generation)
+
+    def handoff(self, actor, ceiling=None, generation=None, published_generation=None):
+        actor.require("preview")
+        with self.store.transaction() as db:
+            return deltas.handoff(db, ceiling, generation, published_generation)
 
     def events(self, actor, after=0):
         actor.require("audit")
